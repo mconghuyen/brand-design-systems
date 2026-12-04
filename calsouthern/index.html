@@ -12,9 +12,20 @@ body{overflow-x:hidden}
 #stage nav a:hover{opacity:.8}
 #home{position:fixed;right:16px;bottom:16px;z-index:10;background:rgba(43,46,51,.92);color:#fff;font:600 13px/1 -apple-system,Segoe UI,Arial,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none}
 #home:hover{background:#000}
+#stage img.zoomable{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(15,17,20,.92);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:88vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff;cursor:zoom-in;transition:transform .2s}
+#lb img.big{max-width:none;max-height:none;cursor:zoom-out}
+#lb.scroll{overflow:auto;align-items:flex-start;justify-content:flex-start}
+#lb button{position:fixed;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font:400 26px/48px Arial,sans-serif;cursor:pointer;padding:0}
+#lb button:hover{background:rgba(255,255,255,.25)}
+#lbx{top:16px;right:16px}#lbp{left:16px;top:50%;margin-top:-24px}#lbn{right:16px;top:50%;margin-top:-24px}
+#lbc{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#ccc;font:13px -apple-system,Segoe UI,Arial,sans-serif}
 </style></head><body>
 <div id="stage"></div>
 <a id="home" href="../">All design systems</a>
+<div id="lb" role="dialog" aria-modal="true"><img alt=""><button id="lbx" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous">&#8249;</button><button id="lbn" aria-label="Next">&#8250;</button><div id="lbc"></div></div>
 <template id="b-Main">
 <style>
 body{margin:0}
@@ -1648,14 +1659,21 @@ function show(id,push){
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='CalSouthern Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
-  scrollTo(0,0);requestAnimationFrame(fit);
+  scrollTo(0,0);requestAnimationFrame(()=>{fit();requestAnimationFrame(markZoom);});
 }
 stage.addEventListener('click',e=>{
+  const zi0=e.target.closest('img.zoomable');if(zi0){e.preventDefault();lbShow(zs.indexOf(zi0));return;}
   const a=e.target.closest('a');
   if(a&&a.getAttribute('href')==='#'){e.preventDefault();const t=NAV[norm(a.textContent)];if(t&&IDS.includes(t))show(t);return;}
   const s=e.target.closest('.tab');if(s){show(TABS[norm(s.textContent)]);return;}
   const c=e.target.closest('.tile');if(c){const k=NAV[norm(c.querySelector('h3').textContent)];if(k)show(k);}
 });
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let zs=[],zi=0;
+function markZoom(){zs=[...stage.querySelectorAll('img')].filter(i=>!i.closest('header,nav,a,.tile')&&i.offsetWidth>=120);zs.forEach(i=>i.classList.add('zoomable'));}
+function lbShow(k){zi=(k+zs.length)%zs.length;lbi.src=zs[zi].src;lbi.classList.remove('big');lb.classList.remove('scroll');lbc.textContent=(zi+1)+' / '+zs.length+'  ·  Click image to enlarge, Esc to close';lb.classList.add('on');}
+function lbHide(){lb.classList.remove('on');lbi.removeAttribute('src');}
+lb.addEventListener('click',e=>{if(e.target===lbi){lbi.classList.toggle('big');lb.classList.toggle('scroll');return;}if(e.target.id==='lbp')return lbShow(zi-1);if(e.target.id==='lbn')return lbShow(zi+1);lbHide();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbHide();if(e.key==='ArrowLeft')lbShow(zi-1);if(e.key==='ArrowRight')lbShow(zi+1);});
 function fromHash(){const h=location.hash.slice(1);const id=IDS.find(i=>slug(i)===h);show(id||'Main',false);}
 addEventListener('popstate',fromHash);addEventListener('resize',fit);
 fromHash();
