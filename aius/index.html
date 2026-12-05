@@ -1569,7 +1569,7 @@ function show(id,push){
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
-  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');});
+  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='AIUS Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
@@ -1580,7 +1580,7 @@ stage.addEventListener('click',e=>{
   const a=e.target.closest('a');
   if(a&&a.getAttribute('href')==='#'){e.preventDefault();const t=NAV[norm(a.textContent)];if(t&&IDS.includes(t))show(t);return;}
   const s=e.target.closest('.tab');if(s){show(TABS[norm(s.textContent)]);return;}
-  const c=e.target.closest('.tile');if(c){const k=NAV[norm(c.querySelector('h3').textContent)];if(k)show(k);}
+  const c=e.target.closest('.tile');if(c&&c.dataset.href){window.open(c.dataset.href,'_blank','noopener');return;}if(c){const k=NAV[norm(c.querySelector('h3').textContent)];if(k)show(k);}
 });
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let zs=[],zi=0;
 function markZoom(){zs=[...stage.querySelectorAll('img')].filter(i=>!i.closest('header,nav,a,.tile')&&i.offsetWidth>=120);zs.forEach(i=>i.classList.add('zoomable'));}
