@@ -1645,9 +1645,9 @@ stage.addEventListener('click',e=>{
   const s=e.target.closest('.tab');if(s){show(TABS[norm(s.textContent)]);return;}
   const c=e.target.closest('.tile');if(c&&c.dataset.href){window.open(c.dataset.href,'_blank','noopener');return;}if(c){const k=NAV[norm(c.querySelector('h3').textContent)];if(k)show(k);}
 });
-const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let zs=[],zi=0;
+const FULL={"01c7fe16ea308d63dba4e9de3349e07c": "01c7fe16ea308d63dba4e9de3349e07c.jpg", "937b3aa38caface849f84c9dc0745865": "937b3aa38caface849f84c9dc0745865.jpg", "7a64add2bcc08be8425e0a5d748d9e3d": "7a64add2bcc08be8425e0a5d748d9e3d.jpg", "c81712a1c7ce1863a28f6d9a10d5c25a": "c81712a1c7ce1863a28f6d9a10d5c25a.jpg"};const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let zs=[],zi=0;
 function markZoom(){zs=[...stage.querySelectorAll('img')].filter(i=>!i.closest('header,nav,a,.tile')&&i.offsetWidth>=120);zs.forEach(i=>i.classList.add('zoomable'));}
-function lbShow(k){zi=(k+zs.length)%zs.length;lbi.src=zs[zi].src;lbi.classList.remove('big');lb.classList.remove('scroll');lbc.textContent=(zi+1)+' / '+zs.length+'  ·  Click image to enlarge, Esc to close';lb.classList.add('on');}
+function lbShow(k){zi=(k+zs.length)%zs.length;{const n=zs[zi].src.split('/').pop().split('.')[0];lbi.src=FULL[n]?'img/full/'+FULL[n]:zs[zi].src;}lbi.classList.remove('big');lb.classList.remove('scroll');lbc.textContent=(zi+1)+' / '+zs.length+'  ·  Click image to enlarge, Esc to close';lb.classList.add('on');}
 function lbHide(){lb.classList.remove('on');lbi.removeAttribute('src');}
 lb.addEventListener('click',e=>{if(e.target===lbi){lbi.classList.toggle('big');lb.classList.toggle('scroll');return;}if(e.target.id==='lbp')return lbShow(zi-1);if(e.target.id==='lbn')return lbShow(zi+1);lbHide();});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbHide();if(e.key==='ArrowLeft')lbShow(zi-1);if(e.key==='ArrowRight')lbShow(zi+1);});
