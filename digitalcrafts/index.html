@@ -1428,6 +1428,7 @@ function subs(id){const t=document.getElementById('b-'+id);if(!t)return[];const 
 function goH(id,i){const go=()=>{const el=stage.querySelectorAll('h2')[i];if(!el)return;scrollTo({top:scrollY+el.getBoundingClientRect().top-off()-64,behavior:'smooth'});};if(stage.dataset.id!==id){show(id);requestAnimationFrame(()=>requestAnimationFrame(go));}else go();}
 let HUSH=false;
 function flyouts(nv){if(HUSH)nv.classList.add('hush');const un=()=>{HUSH=false;nv.classList.remove('hush');};nv.addEventListener('mouseleave',un);const W=nv.getBoundingClientRect();nv.querySelectorAll(':scope>a').forEach(a=>{const id=NAV[norm(a.textContent)];if(!id||!IDS.includes(id))return;const L=subs(id);if(!L.length)return;const w=document.createElement('span');w.className='nw';a.replaceWith(w);w.appendChild(a);const f=document.createElement('div');f.className='fly';L.forEach(([x,i])=>{const b=document.createElement('a');b.href='#';b.textContent=x;b.dataset.go=id;b.dataset.i=i;f.appendChild(b);});w.appendChild(f);w.addEventListener('mouseenter',()=>{if(HUSH&&HUSH!==norm(a.textContent))un();});if(a.getBoundingClientRect().left-W.left>W.width*0.55)f.classList.add('r');});}
+function spacing(){const z=parseFloat(stage.style.zoom)||1;stage.querySelectorAll('h2').forEach(h=>{const n=h.nextElementSibling;if(!n||n.dataset.sp)return;const d=(n.getBoundingClientRect().top-h.getBoundingClientRect().bottom)/z;if(d<0||d>80)return;n.dataset.sp=1;n.style.marginTop=(parseFloat(getComputedStyle(n).marginTop)||0)+(14-d)+'px';});const secs=[...stage.querySelectorAll('section')];secs.forEach((sc,i)=>{if(i===0||sc.dataset.sp)return;const h=sc.querySelector('h2');if(!h)return;const t=(h.getBoundingClientRect().top-sc.getBoundingClientRect().top)/z;const pt=parseFloat(getComputedStyle(sc).paddingTop)||0;if(t>pt+40)return;sc.dataset.sp=1;sc.style.paddingTop=(pt+40)+'px';});}
 function show(id,push){
   if(SEC[id]){if(!stage.querySelector('[data-sec="'+id+'"]'))show('Photo-Principles',push);requestAnimationFrame(()=>requestAnimationFrame(()=>goSec(id,false)));if(push!==false)history.pushState(null,'','#'+slug(id));return;}
   if(!IDS.includes(id))id='Main';
@@ -1442,7 +1443,7 @@ function show(id,push){
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='DigitalCrafts Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
-  scrollTo(0,0);requestAnimationFrame(()=>{fit();requestAnimationFrame(markZoom);});
+  scrollTo(0,0);requestAnimationFrame(()=>{fit();spacing();requestAnimationFrame(markZoom);});
 }
 stage.addEventListener('click',e=>{
   const zi0=e.target.closest('img.zoomable');if(zi0){e.preventDefault();lbShow(zs.indexOf(zi0));return;}
