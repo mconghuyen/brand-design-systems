@@ -646,7 +646,7 @@ a{color:#0F827E}a:hover{color:#193D49}
   </section>
   <section style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; align-items: center; gap: 24px; background: #193D49; padding: 28px 36px">
-      <a href="https://brandfolder.com/american-intercontinental-university" style="background: #0F827E; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
+      <a href="https://brandfolder.com/s/bbjck69g3r3c4n7hnhfnf44" style="background: #0F827E; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
       <span style="color: #FFFFFF; font-size: 17px; line-height: 1.5">Every logo is available on Brandfolder as SVG (vector) and PNG or JPG. Brandfolder is the single source for current files.</span>
     </div>
   </section>
@@ -1312,7 +1312,7 @@ a{color:#0F827E}a:hover{color:#193D49}
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/9a61ff6a934c6544820689cadb26afb5.jpg" alt="Section title · light" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #193D49">Section title · light</b><span style="font-size: 16px; color: #595959">Zilla Slab title with a Turquoise bar, logomark watermark at right.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/741a3d7154eb9587a56af8917154c7d6.jpg" alt="Lower third · highlight" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #193D49">Lower third · highlight</b><span style="font-size: 16px; color: #595959">Zilla Slab name with the title on a Turquoise highlight.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/851b26e9f7987a6f62fa5c97b34fdbfb.jpg" alt="Lower third · bar" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #193D49">Lower third · bar</b><span style="font-size: 16px; color: #595959">Inter Tight name and Zilla Slab italic title on a Deep Teal bar with a Turquoise edge.</span></div>
-      <div style="background: #F5F5F5; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #193D49">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/american-intercontinental-university" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
+      <div style="background: #F5F5F5; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #193D49">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/s/bbjck69g3r3c4n7hnhfnf44" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
     </div>
   </section>
 </div>
@@ -1651,7 +1651,7 @@ function show(id,push){
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
-  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
+  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='DigitalCrafts Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}

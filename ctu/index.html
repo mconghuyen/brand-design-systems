@@ -876,7 +876,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
   </section>
   <section style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; align-items: center; gap: 24px; background: #F2F2F2; padding: 28px 36px">
-      <a href="https://brandfolder.com/colorado-technical-university" style="background: #AF272F; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
+      <a href="https://brandfolder.com/s/rgbqk4xq4jg2bzp47zjzmq" style="background: #AF272F; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
       <span style="color: #1A1A1A; font-size: 17px; line-height: 1.5">Every logo is available on Brandfolder as SVG (vector) and PNG or JPG. Brandfolder is the single source for current files.</span>
     </div>
   </section>
@@ -1545,7 +1545,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/af845328dce6ede52dd75792764e594d.jpg" alt="Section title over video" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #1A1A1A">Section title over video</b><span style="font-size: 16px; color: #63666A">Oswald and Merriweather italic over darkened footage, logomark top right.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/7c39fc7024d1d010e4263ea33e3fd392.jpg" alt="Lower third" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #1A1A1A">Lower third</b><span style="font-size: 16px; color: #63666A">Name in Oswald on a red bar, role in Merriweather italic below.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/efd864c4d4a408d847b9baac985ecf72.jpg" alt="End screen · light" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #1A1A1A">End screen · light</b><span style="font-size: 16px; color: #63666A">Red stacked logo centered on a light gray gradient.</span></div>
-      <div style="background: #F2F2F2; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #1A1A1A">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/colorado-technical-university" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
+      <div style="background: #F2F2F2; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #1A1A1A">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/s/rgbqk4xq4jg2bzp47zjzmq" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
     </div>
   </section>
 </div>
@@ -1873,7 +1873,7 @@ function show(id,push){
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
-  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
+  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='CTU Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}

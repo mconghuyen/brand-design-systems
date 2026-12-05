@@ -611,7 +611,7 @@ a{color:#0065A4}a:hover{color:#004F82}
   </section>
   <section style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; align-items: center; gap: 24px; background: #0F406B; padding: 28px 36px">
-      <a href="https://brandfolder.com/american-intercontinental-university" style="background: #D93D00; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
+      <a href="https://brandfolder.com/s/3hpsbvcn5ftmpwhmj26s2q" style="background: #D93D00; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 14px 24px; border-radius: 4px; white-space: nowrap">Download logos on Brandfolder</a>
       <span style="color: #FFFFFF; font-size: 17px; line-height: 1.5">Every logo and icon is available on Brandfolder as SVG (vector) and PNG or JPG. Brandfolder is the single source for current files.</span>
     </div>
   </section>
@@ -1284,7 +1284,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/9a89f54339f5b34941e02e1ee8e0387b.jpg" alt="Lower third" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #0F406B">Lower third</b><span style="font-size: 16px; color: #6B6E71">Name and title in a blue panel with a Gold edge, lower left. Icon lower right.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/d301b8c70cc0fe9165babd2a3409810b.jpg" alt="End screen · AIU Blue" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #0F406B">End screen · AIU Blue</b><span style="font-size: 16px; color: #6B6E71">Reversed logo centered over fine lines.</span></div>
       <div style="display: flex; flex-direction: column; gap: 10px"><img src="img/5c92f04e82242ec07068611f24df305f.jpg" alt="End screen · Dark Blue" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #E6E6E8"><b style="font-size: 19px; color: #0F406B">End screen · Dark Blue</b><span style="font-size: 16px; color: #6B6E71">Reversed logo centered, with Gold and AIU Blue corner shapes.</span></div>
-      <div style="background: #F4F8FB; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #0F406B">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/american-intercontinental-university" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
+      <div style="background: #F4F8FB; padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><b style="font-size: 20px; color: #0F406B">Templates</b><span style="font-size: 17px; line-height: 1.5">Opening, section, lower third and end screen templates are on Brandfolder. Photos inside templates follow the Photography guidelines.</span><a href="https://brandfolder.com/s/3hpsbvcn5ftmpwhmj26s2q" style="font-size: 17px; font-weight: 700">Open Brandfolder</a></div>
     </div>
   </section>
 </div>
@@ -1925,7 +1925,7 @@ function show(id,push){
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
-  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
+  stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='AIU Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
