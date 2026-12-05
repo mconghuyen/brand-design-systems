@@ -12,7 +12,7 @@ body{overflow-x:hidden}
 #stage .tile:hover{box-shadow:0 6px 20px rgba(0,0,0,.14)}
 #stage nav a:hover{opacity:.8}
 #home{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;align-items:center;gap:10px;background:#1462AA;color:#fff;font:700 15px/1 Montserrat,-apple-system,Segoe UI,Arial,sans-serif;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(20,98,170,.35),0 0 0 3px #fff;transition:background .15s,transform .15s}
-#upd{position:fixed;left:20px;bottom:20px;z-index:10;background:rgba(255,255,255,.95);color:#4A4A4B;font:600 13px/1 -apple-system,Segoe UI,Arial,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#stage .upd{display:block;font-size:12px;font-style:italic;font-weight:400;opacity:.75;margin-top:4px}
 #home img{width:30px;height:30px}
 #home:hover{background:#178ACB;transform:translateY(-2px)}
 #stage .tabbar{position:sticky;top:104px;z-index:4;align-items:center;padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}
@@ -39,7 +39,6 @@ body{overflow-x:hidden}
 #lbc{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#ccc;font:13px -apple-system,Segoe UI,Arial,sans-serif}
 </style></head><body>
 <div id="stage"></div>
-<div id="upd" title="Last update to this design system">Last updated Dec 4, 2026</div>
 <a id="home" href="../" title="Perdoceo brand design systems"><img src="../pec-mark-white.png" alt="">All design systems</a>
 <div id="lb" role="dialog" aria-modal="true"><img alt=""><button id="lbx" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous">&#8249;</button><button id="lbn" aria-label="Next">&#8250;</button><div id="lbc"></div></div>
 <template id="b-Main">
@@ -639,13 +638,13 @@ a{color:#0065A5}a:hover{color:#004E80}
         <p style="margin: 0; font-size: 17px; line-height: 1.55">Use photos of AIUS students and graduates when available. Stock photos should look natural, not posed.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <img src="img/856f4f3afd71f3f4cbcb0175bd080025.jpg" alt="Adult student taking notes during an online class" style="width: 100%; height: 420px; object-fit: cover; display: block">
+        <img src="img/5dfb469e49b3047c3f8e57359abb7348.jpg" alt="Adult student taking notes during an online class" style="width: 100%; height: 420px; object-fit: cover; display: block">
         <b style="font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #0065A5">Principle 2</b>
         <h3 style="margin: 0; font-size: 26px; font-weight: 700; color: #11284C">Storytelling</h3>
         <p style="margin: 0; font-size: 17px; line-height: 1.55">Photos should show who the person is and what they are doing, in a real setting rather than against a plain background.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <img src="img/4ee59792895ee6eef798a0e1478836c7.jpg" alt="Healthcare leaders reviewing a tablet in a meeting" style="width: 100%; height: 420px; object-fit: cover; object-position: center 15%; display: block">
+        <img src="img/7768c10f1ca02d9a64f58abe33bdd027.jpg" alt="Healthcare colleagues reviewing records on a tablet" style="width: 100%; height: 420px; object-fit: cover; object-position: center 15%; display: block">
         <b style="font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #0065A5">Principle 3</b>
         <h3 style="margin: 0; font-size: 26px; font-weight: 700; color: #11284C">Career relevance</h3>
         <p style="margin: 0; font-size: 17px; line-height: 1.55">Match photos to the program and level, for example a home office for business or a doctoral graduate for advanced degrees.</p>
@@ -1362,7 +1361,7 @@ a{color:#0065A5}a:hover{color:#004E80}
 </template>
 <script>
 {
-const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout & Ads": "Layout", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};const BF='https://brandfolder.com/s/wx4nwtrb9b986pfwfbtvrgm8';const BC='#11284C';
+const UPD='Last updated Dec 4, 2026';const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout & Ads": "Layout", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};const BF='https://brandfolder.com/s/wx4nwtrb9b986pfwfbtvrgm8';const BC='#11284C';
 const TABS={"1 · Photography style": "Photo-Principles", "2 · Sourcing & selection checklist": "Photo-Choosing", "3 · Military imagery": "Photo-Military"};
 const IDS=[...document.querySelectorAll('template')].map(t=>t.id.slice(2));
 const slug=s=>s.toLowerCase();
@@ -1383,6 +1382,7 @@ function show(id,push){
   const tb=[...stage.querySelectorAll('.tab')];if(tb.length){const bar=tb[0].parentElement;bar.classList.add('tabbar');stage.style.setProperty('--bc',BC);spy();}
   stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   const nv=stage.querySelector('header nav');if(nv){nv.querySelectorAll('a').forEach(a=>{if(norm(a.textContent)==='AIU EAC'){a.classList.add('eac');if(id.startsWith('EAC'))a.classList.add('on');}});if(!nv.querySelector('.dl')){const d=document.createElement('a');d.className='dl';d.href=BF;d.textContent='Downloads';const r=nv.querySelector('a');if(r)d.style.cssText=r.style.cssText;d.style.borderBottom='';stage.style.setProperty('--bc',BC);d.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>');nv.appendChild(d);}}
+  {const hs=[...stage.querySelectorAll('header span')].find(x=>/Design System$/.test(norm(x.textContent)));if(hs&&!hs.querySelector('.upd')){const u=document.createElement('span');u.className='upd';u.textContent=UPD;hs.appendChild(u);}}
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='AIUS Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
