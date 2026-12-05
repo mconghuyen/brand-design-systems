@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CTU Design System 2.0</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&amp;family=Lato:wght@400;700;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
 <style>
 html,body{background:#2B2E33;margin:0}
 body{overflow-x:hidden}
@@ -10,8 +11,13 @@ body{overflow-x:hidden}
 #stage a[href="#"],#stage .tab,#stage .tile{cursor:pointer}
 #stage .tile:hover{box-shadow:0 6px 20px rgba(0,0,0,.14)}
 #stage nav a:hover{opacity:.8}
-#home{position:fixed;right:16px;bottom:16px;z-index:10;background:rgba(43,46,51,.92);color:#fff;font:600 13px/1 -apple-system,Segoe UI,Arial,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none}
-#home:hover{background:#000}
+#home{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;align-items:center;gap:10px;background:#1462AA;color:#fff;font:700 15px/1 Montserrat,-apple-system,Segoe UI,Arial,sans-serif;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(20,98,170,.35),0 0 0 3px #fff;transition:background .15s,transform .15s}
+#home img{width:30px;height:30px}
+#home:hover{background:#178ACB;transform:translateY(-2px)}
+#stage nav a.dl{display:inline-flex;align-items:center;gap:6px}
+#stage nav a.dl svg{width:16px;height:16px}
+#stage nav a.eac{background:#fff;color:#178A62!important;padding:8px 14px!important;border-radius:4px;border-bottom:0!important}
+#stage nav a.eac.on{box-shadow:inset 0 -3px 0 #178A62}
 #stage img.zoomable{cursor:zoom-in}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(15,17,20,.92);display:none;align-items:center;justify-content:center}
 #lb.on{display:flex}
@@ -24,7 +30,7 @@ body{overflow-x:hidden}
 #lbc{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#ccc;font:13px -apple-system,Segoe UI,Arial,sans-serif}
 </style></head><body>
 <div id="stage"></div>
-<a id="home" href="../">All design systems</a>
+<a id="home" href="../" title="Perdoceo brand design systems"><img src="../pec-mark-white.png" alt="">All design systems</a>
 <div id="lb" role="dialog" aria-modal="true"><img alt=""><button id="lbx" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous">&#8249;</button><button id="lbn" aria-label="Next">&#8250;</button><div id="lbc"></div></div>
 <template id="b-Main">
 <style>
@@ -1862,7 +1868,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
 </template>
 <script>
 {
-const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout": "Layout", "Ad Examples": "Ad-Examples", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};
+const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout": "Layout", "Ad Examples": "Ad-Examples", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};const BF='https://brandfolder.com/s/rgbqk4xq4jg2bzp47zjzmq';
 const TABS={"1 · Photography style": "Photo-Principles", "2 · Variety & pushing boundaries": "Photo-Variety", "3 · Sourcing & selection checklist": "Photo-Choosing", "4 · Military imagery": "Photo-Military", "Overview": "EAC-Overview", "Color & Type": "EAC-Color-Type", "Layout & Components": "EAC-Layout", "Approved Examples": "EAC-Gallery", "1 · Guidelines & checklist": "Collateral-Rules", "2 · Approved examples": "Collateral-Gallery", "1 · Palette": "Color", "2 · Color & type in use": "Color-Type-Use"};
 const IDS=[...document.querySelectorAll('template')].map(t=>t.id.slice(2));
 const slug=s=>s.toLowerCase();
@@ -1874,6 +1880,7 @@ function show(id,push){
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
   stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
+  const nv=stage.querySelector('header nav');if(nv){nv.querySelectorAll('a').forEach(a=>{if(norm(a.textContent)==='AIU EAC'){a.classList.add('eac');if(id.startsWith('EAC'))a.classList.add('on');}});if(!nv.querySelector('.dl')){const d=document.createElement('a');d.className='dl';d.href=BF;d.textContent='Downloads';const r=nv.querySelector('a');if(r)d.style.cssText=r.style.cssText;d.style.borderBottom='0';d.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>');nv.appendChild(d);}}
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='CTU Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
