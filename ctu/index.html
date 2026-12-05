@@ -30,6 +30,30 @@ body{overflow-x:hidden}
 #stage nav a.eac{background:#fff;color:#178A62!important;padding:8px 14px!important;border-radius:4px;border-bottom:0!important}
 #stage nav a.eac.on{box-shadow:inset 0 -3px 0 #178A62}
 #stage img.zoomable{cursor:zoom-in}
+body.rsp #stage{width:100%;overflow-wrap:break-word;overflow-x:hidden}
+body.rsp #stage a{white-space:normal!important}
+body.rsp #stage h1{font-size:clamp(34px,7vw,54px)!important;overflow-wrap:normal}
+body.rsp #stage header{height:auto!important;padding:12px 18px!important;flex-wrap:wrap;gap:10px!important}
+body.rsp #stage header>div:first-child{gap:12px!important;flex:1;min-width:0}
+body.rsp #stage header img.logo-home{height:38px!important;max-width:58vw;object-fit:contain;object-position:left}
+body.rsp #stage header>div:first-child>span{font-size:14px!important;padding-left:12px!important}
+body.rsp #stage header nav{display:none!important;width:100%;flex-direction:column;gap:0!important;padding:6px 0 10px}
+body.rsp #stage header.open nav{display:flex!important}
+body.rsp #stage header nav>a,body.rsp #stage header nav .nw>a{padding:11px 0!important;border-bottom:1px solid rgba(255,255,255,.18)!important;width:100%}
+body.rsp #stage header nav a.dl,body.rsp #stage header nav a.eac{margin-top:10px;width:auto;align-self:flex-start}
+body.rsp #stage nav .fly,body.rsp #stage nav .nw>a::after{display:none!important}
+@media (max-width:640px){body.rsp #stage header>div:first-child>span{display:none!important}}
+#stage .mbtn{display:none}
+body.rsp #stage .mbtn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #fff;color:#fff;border-radius:4px;padding:7px 12px;font:700 14px/1 -apple-system,Segoe UI,Arial,sans-serif;cursor:pointer}
+body.rsp #stage section{padding-left:20px!important;padding-right:20px!important;padding-top:56px!important}
+body.rsp #stage section:last-of-type{padding-bottom:64px!important}
+body.rsp #stage .tabbar{padding-left:20px!important;padding-right:20px!important;flex-wrap:wrap;top:var(--hh,64px)!important;overflow-x:auto}
+body.rsp #stage .tabbar::before{display:none}
+body.rsp #stage .tabbar span.tab{padding:7px 12px!important;font-size:14px!important}
+body.rsp #stage .nextsec{padding-left:20px;padding-right:20px}
+body.rsp #stage table{display:block;overflow-x:auto;max-width:100%}
+body.rsp #stage img{max-width:100%}
+body.rsp #home{font-size:12px;padding:8px 14px}
 #stage nav .nw{position:relative;display:flex;align-items:center}
 #stage header nav a{white-space:nowrap}
 #stage nav .fly{display:none;position:absolute;top:100%;left:-18px;min-width:280px;background:#fff;border-top:4px solid var(--bc);box-shadow:0 14px 36px rgba(0,0,0,.22);padding:8px 0;z-index:30;text-align:left}
@@ -1649,7 +1673,24 @@ const IDS=[...document.querySelectorAll('template')].map(t=>t.id.slice(2));
 const slug=s=>s.toLowerCase();
 const stage=document.getElementById('stage');
 const norm=s=>s.replace(/\s+/g,' ').trim();
-function fit(){const z=Math.min(1,innerWidth/1920);stage.style.zoom=z;}
+const BP=1200;let RSP=innerWidth<BP;
+function fit(){document.body.classList.toggle('rsp',RSP);stage.style.zoom=RSP?1:Math.min(1,innerWidth/1920);if(RSP){const h=stage.querySelector('header');if(h)stage.style.setProperty('--hh',h.getBoundingClientRect().height+'px');}}
+function rsp(){if(!RSP)return;
+  const W=innerWidth;
+  [...stage.children].forEach(e=>{if(e.style&&e.style.width==='1920px')e.style.width='100%';});
+  stage.querySelectorAll('[style]').forEach(e=>{const st=e.style;
+    ['paddingLeft','paddingRight'].forEach(k=>{if(parseFloat(st[k])>40)st[k]=(W<700?20:32)+'px';});['paddingTop','paddingBottom'].forEach(k=>{if(parseFloat(st[k])>48)st[k]='40px';});if(parseFloat(st.minHeight)>0)st.minHeight='';
+    const fs=parseFloat(st.fontSize);if(fs>22){st.fontSize=Math.round(22+(fs-22)*(W<700?0.4:0.6))+'px';}
+    if(st.display==='grid'&&st.gridTemplateColumns){const t=st.gridTemplateColumns;const small=/(^|\s)(\d{1,3})px/.exec(t);const trs=t.trim().split(/\s+(?![^(]*\))/);const sumpx=trs.reduce((a,x)=>a+(/^\d+px$/.test(x)?parseFloat(x):0),0);if(small&&+small[2]<=200&&/fr/.test(t)&&sumpx>W-160){const f=trs[0];st.gridTemplateColumns=(/^\d+px$/.test(f)&&parseFloat(f)<=120)?f+' 1fr':'1fr';[...e.children].forEach((c,i)=>{if(i>=2||st.gridTemplateColumns==='1fr')c.style.gridColumn='1 / -1';});}else if(!(small&&+small[2]<=200&&/fr/.test(t))){const mn=W<700?260:300;st.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,'+mn+'px),1fr))';}if(parseFloat(st.columnGap||st.gap)>32)st.gap='24px';}
+    if(st.display==='flex'&&st.flexDirection!=='column'&&!e.closest('header')&&!e.closest('[data-fixed]')){st.flexWrap='wrap';[...e.children].forEach(c=>{if(!(c.style&&/px$/.test(c.style.width)))c.style.minWidth='min(100%,200px)';});}
+    if(st.gap&&parseFloat(st.gap)>40&&st.display==='flex')st.gap='24px';
+  });
+  const fixed=[...stage.querySelectorAll('[style*="width:"],[style*="width: "]')].filter(e=>{const w=parseFloat(e.style.width);return /px$/.test(e.style.width)&&w>=200;});
+  fixed.forEach(e=>{let p=e.parentElement;if(fixed.some(f=>f!==e&&f.contains(e)))return;e.dataset.fixed=1;});
+  requestAnimationFrame(()=>{stage.querySelectorAll('[data-fixed]').forEach(e=>{const w=parseFloat(e.style.width);const pw=e.parentElement.clientWidth-(parseFloat(getComputedStyle(e.parentElement).paddingLeft)||0)-(parseFloat(getComputedStyle(e.parentElement).paddingRight)||0);if(pw>0&&w>pw)e.style.zoom=pw/w;});stage.querySelectorAll('[style*="position: relative"]').forEach(e=>{if(!/px/.test(e.style.height)||e.style.overflow==='hidden')return;let need=0;[...e.children].forEach(c=>{const cs=c.style;if(cs.position!=='absolute')return;const w=parseFloat(cs.width)||c.offsetWidth;if(cs.left)need=Math.max(need,(parseFloat(cs.left)||0)+w);else if(cs.right)need=Math.max(need,w+Math.max(0,-(parseFloat(cs.right)||0)));});const pe=e.parentElement,pcs=getComputedStyle(pe);const cw=Math.min(pe.clientWidth-parseFloat(pcs.paddingLeft)-parseFloat(pcs.paddingRight),innerWidth-40);if(need>cw&&cw>0){e.style.width=need+'px';e.style.zoom=cw/need;}});});
+  const h=stage.querySelector('header');if(h&&!h.querySelector('.mbtn')){const b=document.createElement('button');b.className='mbtn';b.type='button';b.innerHTML='&#9776; Menu';b.onclick=()=>h.classList.toggle('open');const nv=h.querySelector('nav');h.insertBefore(b,nv);}
+}
+addEventListener('resize',()=>{const r=innerWidth<BP;if(r!==RSP){RSP=r;show(stage.dataset.id||'Main',false);}});
 const SEC={'Photo-Choosing':1,'Photo-Military':1};
 function secEl(k){return k==='Photo-Principles'?stage.querySelector('header').parentElement:stage.querySelector('[data-sec="'+k+'"]');}
 function off(){const h=stage.querySelector('header'),b=stage.querySelector('.tabbar');return (h?h.getBoundingClientRect().height:0)+(b?b.getBoundingClientRect().height:0);}
@@ -1676,7 +1717,7 @@ function show(id,push){
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='CTU Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
-  scrollTo(0,0);requestAnimationFrame(()=>{fit();spacing();requestAnimationFrame(markZoom);});
+  scrollTo(0,0);rsp();requestAnimationFrame(()=>{fit();if(!RSP)spacing();requestAnimationFrame(markZoom);});
 }
 stage.addEventListener('click',e=>{
   const zi0=e.target.closest('img.zoomable');if(zi0){e.preventDefault();lbShow(zs.indexOf(zi0));return;}
