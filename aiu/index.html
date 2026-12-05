@@ -14,6 +14,13 @@ body{overflow-x:hidden}
 #home{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;align-items:center;gap:10px;background:#1462AA;color:#fff;font:700 15px/1 Montserrat,-apple-system,Segoe UI,Arial,sans-serif;padding:10px 20px 10px 12px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(20,98,170,.35),0 0 0 3px #fff;transition:background .15s,transform .15s}
 #home img{width:30px;height:30px}
 #home:hover{background:#178ACB;transform:translateY(-2px)}
+#stage .tabbar{position:sticky;top:104px;z-index:4;align-items:center;padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}
+#stage .tabbar::before{content:'In this section:';font-weight:700;margin-right:6px;opacity:.75}
+#stage .tabbar span.tab{padding:10px 18px!important;border:2px solid var(--bc);border-radius:999px;color:var(--bc)!important;background:#fff;border-bottom:2px solid var(--bc)!important}
+#stage .tabbar span.tab.cur{background:var(--bc);color:#fff!important}
+#stage .tabbar span.tab:hover{background:var(--bc);color:#fff!important}
+#stage .nextsec{display:flex;justify-content:center;padding:72px 120px 0}
+#stage .nextsec a{display:inline-flex;align-items:center;gap:12px;background:var(--bc);color:#fff;text-decoration:none;font-size:22px;font-weight:700;padding:18px 30px;border-radius:999px}
 #stage nav a.dl{display:inline-flex;align-items:center;gap:6px}
 #stage nav a.dl svg{width:16px;height:16px}
 #stage nav a.eac{background:#fff;color:#178A62!important;padding:8px 14px!important;border-radius:4px;border-bottom:0!important}
@@ -51,8 +58,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -109,25 +115,19 @@ a{color:#0065A4}a:hover{color:#004F82}
       </div>
       <div style="border: 1px solid #E6E6E8; border-top: 6px solid #0065A4; background: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 14px; min-height: 340px">
         <span style="font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0065A4">06</span>
-        <h3 style="margin: 0; font-size: 28px; font-weight: 800; color: #0F406B">Layout</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.5">Standard layouts, margins and layout principles, with approved social and digital work.</p>
+        <h3 style="margin: 0; font-size: 28px; font-weight: 800; color: #0F406B">Layout &amp; Ads</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.5">Standard layouts, margins and layout principles, with approved social, digital and ad examples.</p>
         <ul style="margin: auto 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid #E6E6E8; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: #6B6E71"><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Standard layouts</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Margins and layout principles</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Approved social and digital</span></li></ul>
       </div>
       <div style="border: 1px solid #E6E6E8; border-top: 6px solid #0065A4; background: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 14px; min-height: 340px">
         <span style="font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0065A4">07</span>
-        <h3 style="margin: 0; font-size: 28px; font-weight: 800; color: #0F406B">Ad Examples</h3>
-        <p style="margin: 0; font-size: 17px; line-height: 1.5">Static digital ads that show the brand in practice.</p>
-        <ul style="margin: auto 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid #E6E6E8; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: #6B6E71"><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Examples</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Best practices</span></li></ul>
-      </div>
-      <div style="border: 1px solid #E6E6E8; border-top: 6px solid #0065A4; background: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 14px; min-height: 340px">
-        <span style="font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0065A4">08</span>
         <h3 style="margin: 0; font-size: 28px; font-weight: 800; color: #0F406B">Collateral</h3>
         <p style="margin: 0; font-size: 17px; line-height: 1.5">Approved print pieces, print guidelines and a pre-press checklist.</p>
         <ul style="margin: auto 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid #E6E6E8; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: #6B6E71"><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Approved print</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Guidelines</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Before-print checklist</span></li></ul>
       </div>
 <!--eac-tile-->
       <div style="border: 1px solid #E6E6E8; border-top: 6px solid #0065A4; background: #FFFFFF; padding: 32px 30px; display: flex; flex-direction: column; gap: 14px; min-height: 340px">
-        <span style="font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0065A4">09</span>
+        <span style="font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0065A4">08</span>
         <h3 style="margin: 0; font-size: 28px; font-weight: 800; color: #0F406B">AIU EAC</h3>
         <p style="margin: 0; font-size: 17px; line-height: 1.5">The employer-partner sub-brand, with its own colors, type and layouts.</p>
         <ul style="margin: auto 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid #E6E6E8; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: #6B6E71"><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Overview</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Color and type</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span style="width: 6px; height: 6px; background: #0065A4; flex: none; transform: translateY(-3px)"></span><span>Layout</span></li></ul>
@@ -163,16 +163,12 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
   </header>
-  <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
-    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">1 · Palette</span>
-    <span style="padding: 18px 0; color: #6B6E71">2 · Color &amp; type in use</span>
-  </div>
+  
 
   <section style="padding: 96px 120px 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: end">
     <div style="display: flex; flex-direction: column; gap: 24px; max-width: 1100px">
@@ -283,42 +279,12 @@ a{color:#0065A4}a:hover{color:#004F82}
       </div>
     </div>
   </section>
-</div>
 
-</template>
-<template id="b-Color-Type-Use">
-<style>
-body{margin:0}
-a{color:#0065A4}a:hover{color:#004F82}
-</style>
 
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Open Sans', Arial, sans-serif; color: #4A4A4A; display: flex; flex-direction: column">
-  <header style="background: #0065A4; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/4483a5af9de47865f65d84e364b356d9.svg" alt="American InterContinental University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">AIU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
-    </nav>
-  </header>
-  <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
-    <span style="padding: 18px 0; color: #6B6E71">1 · Palette</span>
-    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">2 · Color &amp; type in use</span>
-  </div>
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
     <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Color &amp; Type in Use</span>
-    <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Color and Typography Usage</h1>
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Color and Typography Usage</h2>
   </section>
 
   <section style="padding: 64px 120px 0; display: flex; flex-direction: column; gap: 24px">
@@ -375,6 +341,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       
     </div>
   </section>
+
 </div>
 
 </template>
@@ -397,8 +364,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -547,8 +513,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -649,17 +614,15 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
   </header>
   <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
     <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #6B6E71">2 · Variety &amp; pushing boundaries</span>
-    <span style="padding: 18px 0; color: #6B6E71">3 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #6B6E71">4 · Military imagery</span>
+    <span style="padding: 18px 0; color: #6B6E71">2 · Sourcing &amp; selection checklist</span>
+    <span style="padding: 18px 0; color: #6B6E71">3 · Military imagery</span>
   </div>
 
   <section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 620px">
@@ -792,44 +755,12 @@ a{color:#0065A4}a:hover{color:#004F82}
       </div>
     </div>
   </section>
-</div>
 
-</template>
-<template id="b-Photo-Variety">
-<style>
-body{margin:0}
-a{color:#0065A4}a:hover{color:#004F82}
-</style>
 
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Open Sans', Arial, sans-serif; color: #4A4A4A; display: flex; flex-direction: column">
-  <header style="background: #0065A4; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/4483a5af9de47865f65d84e364b356d9.svg" alt="American InterContinental University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">AIU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
-    </nav>
-  </header>
-  <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
-    <span style="padding: 18px 0; color: #6B6E71">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">2 · Variety &amp; pushing boundaries</span>
-    <span style="padding: 18px 0; color: #6B6E71">3 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #6B6E71">4 · Military imagery</span>
-  </div>
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
     <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Photography · Variety</span>
-    <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B; max-width: 15em">Photo Variety</h1>
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B; max-width: 15em">Photo Variety</h2>
     <p style="margin: 0; font-size: 22px; line-height: 1.55; max-width: 46em">Using different people, places and kinds of shots keeps AIU materials distinct and reduces repetition across campaigns.</p>
   </section>
 
@@ -918,6 +849,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       
     </div>
   </section>
+
 </div>
 
 </template>
@@ -940,17 +872,15 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
   </header>
   <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
     <span style="padding: 18px 0; color: #6B6E71">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #6B6E71">2 · Variety &amp; pushing boundaries</span>
-    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">3 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #6B6E71">4 · Military imagery</span>
+    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">2 · Sourcing &amp; selection checklist</span>
+    <span style="padding: 18px 0; color: #6B6E71">3 · Military imagery</span>
   </div>
 
   <section style="padding: 96px 120px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; align-items: start">
@@ -1100,17 +1030,15 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
   </header>
   <div style="background: #F4F8FB; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
     <span style="padding: 18px 0; color: #6B6E71">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #6B6E71">2 · Variety &amp; pushing boundaries</span>
-    <span style="padding: 18px 0; color: #6B6E71">3 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">4 · Military imagery</span>
+    <span style="padding: 18px 0; color: #6B6E71">2 · Sourcing &amp; selection checklist</span>
+    <span style="padding: 18px 0; color: #0F406B; border-bottom: 4px solid #0065A4">3 · Military imagery</span>
   </div>
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
@@ -1184,8 +1112,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -1321,8 +1248,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -1330,7 +1256,7 @@ a{color:#0065A4}a:hover{color:#004F82}
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
     <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Layout</span>
-    <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Layout</h1>
+    <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Layout &amp; Ads</h1>
     <p style="margin: 0; font-size: 22px; line-height: 1.55; max-width: 46em">Most AIU pieces use one of the following four layouts. Choose the photo first, then the layout that fits it.</p>
   </section>
 
@@ -1399,39 +1325,13 @@ a{color:#0065A4}a:hover{color:#004F82}
       </div>
     </div>
   </section>
-</div>
 
-</template>
-<template id="b-Ad-Examples">
-<style>
-body{margin:0}
-a{color:#0065A4}a:hover{color:#004F82}
-</style>
 
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Open Sans', Arial, sans-serif; color: #4A4A4A; display: flex; flex-direction: column">
-  <header style="background: #0065A4; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/4483a5af9de47865f65d84e364b356d9.svg" alt="American InterContinental University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">AIU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Ad Examples</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
-    </nav>
-  </header>
 
   <section style="padding: 96px 120px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; align-items: end">
     <div style="display: flex; flex-direction: column; gap: 24px; max-width: 1100px">
       <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Ad Examples · Static digital</span>
-      <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Ad Examples</h1>
+      <h2 style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Ad Examples</h2>
       <p style="margin: 0; font-size: 22px; line-height: 1.55">Static digital ads that show the AIU look in practice: one clear message, real people and brand color. Print pieces are under Collateral.</p>
     </div>
 
@@ -1467,8 +1367,9 @@ a{color:#0065A4}a:hover{color:#004F82}
     </div>
   </section>
   <section style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
-    <div style="background: #F4F8FB; border-left: 4px solid #0065A4; padding: 24px 28px; font-size: 18px; line-height: 1.55">More approved social posts appear on the Layout page.</div>
+    
   </section>
+
 </div>
 
 </template>
@@ -1491,8 +1392,7 @@ a{color:#0065A4}a:hover{color:#004F82}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
     </nav>
@@ -1502,12 +1402,12 @@ a{color:#0065A4}a:hover{color:#004F82}
     <div style="display: flex; flex-direction: column; gap: 24px">
       <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Collateral · Do's &amp; Don'ts</span>
       <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Collateral Guidelines</h1>
-      <p style="margin: 0; font-size: 22px; line-height: 1.55">Collateral means printed pieces only: flyers, posters, signage, banners and apparel. Social, email and video live under Ad Examples.</p>
+      <p style="margin: 0; font-size: 22px; line-height: 1.55">Collateral means printed pieces only: flyers, posters, signage, banners and apparel. Social, email and video are under Layout &amp; Ads.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/34c3eb01c9dd4d10750a4f4434326193.jpg" alt="My Way at AIU testimonial sign" style="width: 100%; aspect-ratio: 198 / 294; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2743-23049 · Testimonial sign</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/9fbcd2153c518c2eb9a042b2ba73b335.jpg" alt="Enter to Win contest poster" style="width: 100%; aspect-ratio: 198 / 294; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2196-22433 · Easel poster</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/d529bd4256f3451538598fae82fba96a.jpg" alt="Tap In and Tag Us sign" style="width: 100%; aspect-ratio: 198 / 294; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2725-23031 · Social sign</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/34c3eb01c9dd4d10750a4f4434326193.jpg" alt="My Way at AIU testimonial sign" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2743-23049 · Testimonial sign</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/9fbcd2153c518c2eb9a042b2ba73b335.jpg" alt="Enter to Win contest poster" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2196-22433 · Easel poster</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><img src="img/d529bd4256f3451538598fae82fba96a.jpg" alt="Tap In and Tag Us sign" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid #E6E6E8"><span style="font-size: 14px; color: #6B6E71">2725-23031 · Social sign</span></div>
     </div>
   </section>
 
@@ -1558,38 +1458,12 @@ a{color:#0065A4}a:hover{color:#004F82}
       <div style="display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #E6E6E8"><span style="flex: none; width: 22px; height: 22px; border: 2px solid #0065A4; border-radius: 3px; margin-top: 2px"></span><span style="font-size: 18px; line-height: 1.5"><b style="color: #0F406B">File name</b> include the job number and version</span></div>
     </div>
   </section>
-</div>
 
-</template>
-<template id="b-Collateral-Gallery">
-<style>
-body{margin:0}
-a{color:#0065A4}a:hover{color:#004F82}
-</style>
 
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Open Sans', Arial, sans-serif; color: #4A4A4A; display: flex; flex-direction: column">
-  <header style="background: #0065A4; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/4483a5af9de47865f65d84e364b356d9.svg" alt="American InterContinental University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">AIU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #F0B354">Collateral</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">AIU EAC</a>
-    </nav>
-  </header>
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
     <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0065A4">Collateral · Examples</span>
-    <h1 style="margin: 0; font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Approved Examples</h1>
+    <h2 style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; color: #0F406B">Approved Examples</h2>
     <p style="margin: 0; font-size: 22px; line-height: 1.55; max-width: 46em">Approved printed pieces, shown as they look when produced. Use them as references for layout and photography. Pieces marked template have fields that are filled in for each event or partner.</p>
   </section>
   <section style="padding: 72px 120px 0; display: flex; flex-direction: column; gap: 28px">
@@ -1601,6 +1475,7 @@ a{color:#0065A4}a:hover{color:#004F82}
     </div>
   </section>
   <div style="height: 120px"></div>
+
 </div>
 
 </template>
@@ -1623,8 +1498,7 @@ a{color:#007A5B}a:hover{color:#0F406B}
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Photography</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Ad Examples</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
       <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #20A878">AIU EAC</a>
     </nav>
@@ -1780,8 +1654,8 @@ a{color:#007A5B}a:hover{color:#0F406B}
 </template>
 <script>
 {
-const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout": "Layout", "Ad Examples": "Ad-Examples", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};const BF='https://brandfolder.com/s/3hpsbvcn5ftmpwhmj26s2q';
-const TABS={"1 · Photography style": "Photo-Principles", "2 · Variety & pushing boundaries": "Photo-Variety", "3 · Sourcing & selection checklist": "Photo-Choosing", "4 · Military imagery": "Photo-Military", "Overview": "EAC-Overview", "Color & Type": "EAC-Color-Type", "Layout & Components": "EAC-Layout", "Approved Examples": "EAC-Gallery", "1 · Guidelines & checklist": "Collateral-Rules", "2 · Approved examples": "Collateral-Gallery", "1 · Palette": "Color", "2 · Color & type in use": "Color-Type-Use"};
+const NAV={"Start Here": "Main", "Color": "Color", "Typography": "Typography", "Logos": "Logos", "Photography": "Photo-Principles", "Video": "Video", "Layout & Ads": "Layout", "Collateral": "Collateral-Rules", "AIU EAC": "EAC-Overview"};const BF='https://brandfolder.com/s/3hpsbvcn5ftmpwhmj26s2q';const BC='#0065A4';
+const TABS={"1 · Photography style": "Photo-Principles", "2 · Sourcing & selection checklist": "Photo-Choosing", "3 · Military imagery": "Photo-Military"};
 const IDS=[...document.querySelectorAll('template')].map(t=>t.id.slice(2));
 const slug=s=>s.toLowerCase();
 const stage=document.getElementById('stage');
@@ -1791,6 +1665,7 @@ function show(id,push){
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
   stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
+  const tb=[...stage.querySelectorAll('.tab')];if(tb.length){const bar=tb[0].parentElement;bar.classList.add('tabbar');stage.style.setProperty('--bc',BC);tb.forEach(t=>{if(TABS[norm(t.textContent)]===id)t.classList.add('cur');});const i=tb.findIndex(t=>t.classList.contains('cur'));if(i>=0&&i<tb.length-1){const nx=tb[i+1];const w=document.createElement('div');w.className='nextsec';w.innerHTML='<a href="#">Next: '+norm(nx.textContent).replace(/^\d · /,'')+' &rarr;</a>';w.querySelector('a').onclick=e=>{e.preventDefault();e.stopPropagation();show(TABS[norm(nx.textContent)]);};const root=stage.querySelector('header').parentElement;root.appendChild(w);}}
   stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
   const nv=stage.querySelector('header nav');if(nv){nv.querySelectorAll('a').forEach(a=>{if(norm(a.textContent)==='AIU EAC'){a.classList.add('eac');if(id.startsWith('EAC'))a.classList.add('on');}});if(!nv.querySelector('.dl')){const d=document.createElement('a');d.className='dl';d.href=BF;d.textContent='Downloads';const r=nv.querySelector('a');if(r)d.style.cssText=r.style.cssText;d.style.borderBottom='0';d.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>');nv.appendChild(d);}}
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
