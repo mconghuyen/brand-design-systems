@@ -15,13 +15,14 @@ body{overflow-x:hidden}
 #home img{width:30px;height:30px}
 #home:hover{background:#178ACB;transform:translateY(-2px)}
 #stage .tabbar{position:sticky;top:104px;z-index:4;align-items:center;padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}
-#stage .tabbar::before{content:'In this section:';font-weight:700;margin-right:6px;opacity:.75}
+#stage .tabbar::before{content:'Jump to:';font-weight:700;margin-right:6px;opacity:.75}
 #stage .tabbar span.tab{padding:10px 18px!important;border:2px solid var(--bc);border-radius:999px;color:var(--bc)!important;background:#fff;border-bottom:2px solid var(--bc)!important}
 #stage .tabbar span.tab.cur{background:var(--bc);color:#fff!important}
 #stage .tabbar span.tab:hover{background:var(--bc);color:#fff!important}
 #stage .nextsec{display:flex;justify-content:center;padding:72px 120px 0}
 #stage .nextsec a{display:inline-flex;align-items:center;gap:12px;background:var(--bc);color:#fff;text-decoration:none;font-size:22px;font-weight:700;padding:18px 30px;border-radius:999px}
-#stage nav a.dl{display:inline-flex;align-items:center;gap:6px}
+#stage nav a.dl{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff!important;border-radius:4px;padding:6px 14px!important;background:rgba(255,255,255,.12)}
+#stage nav a.dl:hover{background:#fff;color:var(--bc)!important;opacity:1}
 #stage nav a.dl svg{width:16px;height:16px}
 #stage nav a.eac{background:#fff;color:#178A62!important;padding:8px 14px!important;border-radius:4px;border-bottom:0!important}
 #stage nav a.eac.on{box-shadow:inset 0 -3px 0 #178A62}
@@ -1116,38 +1117,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
     </div>
   </section>
 
-</div>
-
-</template>
-<template id="b-Photo-Choosing">
-<style>
-body{margin:0}
-h1,h2,h3{font-family:'Oswald','Arial Narrow',sans-serif !important;text-transform:uppercase;letter-spacing:0.01em !important;font-weight:700 !important}
-a{color:#AF272F}a:hover{color:#8D0004}
-</style>
-
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Lato', Arial, sans-serif; color: #3A3D42; display: flex; flex-direction: column">
-  <header style="background: #AF272F; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/f645f605735df1c0771284c2cce189e6.png" alt="Colorado Technical University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">CTU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #D9D9D6">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
-    </nav>
-  </header>
-  <div style="background: #F2F2F2; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
-    <span style="padding: 18px 0; color: #63666A">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #1A1A1A; border-bottom: 4px solid #AF272F">2 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #63666A">3 · Military imagery</span>
-  </div>
+<div data-sec="Photo-Choosing" style="display:flex;flex-direction:column;border-top:1px solid #E6E6E8;margin-top:24px">
 
   <section style="padding: 96px 120px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 24px">
@@ -1275,37 +1245,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
     </div>
   </section>
 </div>
-
-</template>
-<template id="b-Photo-Military">
-<style>
-body{margin:0}
-h1,h2,h3{font-family:'Oswald','Arial Narrow',sans-serif !important;text-transform:uppercase;letter-spacing:0.01em !important;font-weight:700 !important}
-a{color:#AF272F}a:hover{color:#8D0004}
-</style>
-
-<div style="width: 1920px; box-sizing: border-box; background: #FFFFFF; font-family: 'Lato', Arial, sans-serif; color: #3A3D42; display: flex; flex-direction: column">
-  <header style="background: #AF272F; height: 104px; padding: 0 96px; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-    <div style="display: flex; align-items: center; gap: 24px">
-      <img src="img/f645f605735df1c0771284c2cce189e6.png" alt="Colorado Technical University" style="height: 56px; width: auto">
-      <span style="color: #FFFFFF; font-size: 18px; font-weight: 600; padding-left: 24px; border-left: 1px solid rgba(255,255,255,.4)">CTU Design System</span>
-    </div>
-    <nav style="display: flex; gap: 28px; font-size: 16px; font-weight: 600">
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Start Here</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Color</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Typography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Logos</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0; border-bottom: 3px solid #D9D9D6">Photography</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Video</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Layout &amp; Ads</a>
-      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 8px 0">Collateral</a>
-    </nav>
-  </header>
-  <div style="background: #F2F2F2; border-bottom: 1px solid #E6E6E8; padding: 0 120px; display: flex; gap: 40px; font-size: 16px; font-weight: 600">
-    <span style="padding: 18px 0; color: #63666A">1 · Photography style</span>
-    <span style="padding: 18px 0; color: #63666A">2 · Sourcing &amp; selection checklist</span>
-    <span style="padding: 18px 0; color: #1A1A1A; border-bottom: 4px solid #AF272F">3 · Military imagery</span>
-  </div>
+<div data-sec="Photo-Military" style="display:flex;flex-direction:column;border-top:1px solid #E6E6E8;margin-top:24px">
 
   <section style="padding: 96px 120px 0; display: flex; flex-direction: column; gap: 24px">
     <span style="font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #AF272F">Photography · Military imagery</span>
@@ -1356,6 +1296,7 @@ a{color:#AF272F}a:hover{color:#8D0004}
       <p style="margin: 0; font-size: 17px; line-height: 1.55">Place the DOW disclaimer as close to the military photo as possible. If the photo is at the bottom of the piece, the disclaimer may go in the bottom disclaimer area.</p>
     </div>
   </section>
+</div>
 </div>
 
 </template>
@@ -1631,8 +1572,9 @@ a{color:#AF272F}a:hover{color:#8D0004}
       </div>
     </div>
   </section>
-  <section style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
-    
+  <section data-adsizes style="padding: 72px 120px 120px; display: flex; flex-direction: column; gap: 28px">
+    <h2 style="margin: 0; font-size: 40px; font-weight: 800; color: #1A1A1A">Paid ad and social sizes</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:17px;line-height:1.6;border:1px solid #E1E3E6"><tr style="background:#F2F2F2"><th style="text-align:left;padding:16px 20px;color:#1A1A1A;width:24%">Platform</th><th style="text-align:left;padding:16px 20px;color:#1A1A1A">Static</th><th style="text-align:left;padding:16px 20px;color:#1A1A1A">Video</th></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">Facebook / Instagram (paid)</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1080: feed<br>800 x 418: link ad<br>1080 x 1920: story<br>1080 x 1080: lead ad (square only)<br>PNG or JPG, sRGB, 30 MB max</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1350: 4:5 portrait (primary)<br>1080 x 1080: 1:1 square<br>1080 x 1350: lead ad<br>MP4 H.264, :15, 30 fps, 1080p min<br>AAC 128 kbps or higher, 4 GB max</td></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">LinkedIn</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1200 x 628: landscape<br>1200 x 1200: square<br>628 x 1200: portrait<br>PNG or JPG, 5 MB max (larger dimensions than Meta)</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1920 x 1080: primary<br>Also: 1080 x 1350, 1080 x 1920, 1080 x 1080<br>MP4 H.264, :15, 30 fps</td></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">Google Ads / PMAX</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1200 x 628: landscape<br>1200 x 1200: square<br>960 x 1200: portrait<br>1200 x 1200: logo (no text overlay)<br>PNG or JPG, 5 MB max per image</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1080: primary<br>Also: 1080 x 1920, 1080 x 1350, 1920 x 1080<br>MP4 H.264, :15, 250 MB max<br>All assets work without audio</td></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">YouTube</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">&mdash;</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1920: Shorts 9:16 (primary)<br>1080 x 1080: Shorts 1:1, per brief only<br>1920 x 1080: long-form 16:9, 1080p</td></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">Carousels</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1080: social card (Facebook, Instagram, LinkedIn), 2 to 10 cards, same aspect ratio on every card<br>600 x 400: CTU website card (Tech Insights)</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">&mdash;</td></tr><tr><td style="padding:18px 20px;border-top:1px solid #E1E3E6;font-weight:700;color:#1A1A1A;vertical-align:top">Organic social (Facebook / Instagram)</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">1080 x 1350: 4:5 feed portrait (primary)<br>1080 x 1080: feed square<br>1080 x 1920: story or reel</td><td style="padding:18px 20px;border-top:1px solid #E1E3E6;vertical-align:top">Reels and Shorts up to 90 seconds; long-form up to 15 minutes</td></tr></table>
   </section>
 
 </div>
@@ -1749,13 +1691,20 @@ const slug=s=>s.toLowerCase();
 const stage=document.getElementById('stage');
 const norm=s=>s.replace(/\s+/g,' ').trim();
 function fit(){const z=Math.min(1,innerWidth/1920);stage.style.zoom=z;}
+const SEC={'Photo-Choosing':1,'Photo-Military':1};
+function secEl(k){return k==='Photo-Principles'?stage.querySelector('header').parentElement:stage.querySelector('[data-sec="'+k+'"]');}
+function off(){const h=stage.querySelector('header'),b=stage.querySelector('.tabbar');return (h?h.getBoundingClientRect().height:0)+(b?b.getBoundingClientRect().height:0);}
+function goSec(k,push){const el=secEl(k);if(!el)return;const y=k==='Photo-Principles'?0:scrollY+el.getBoundingClientRect().top-off()+1;scrollTo({top:y,behavior:push===false?'auto':'smooth'});if(push!==false)history.replaceState(null,'','#'+slug(k));}
+function spy(){const tb=[...stage.querySelectorAll('.tab')];if(!tb.length)return;let cur='Photo-Principles';Object.keys(SEC).forEach(k=>{const el=secEl(k);if(el&&el.getBoundingClientRect().top-off()<=8)cur=k;});tb.forEach(t=>t.classList.toggle('cur',TABS[norm(t.textContent)]===cur));}
+addEventListener('scroll',spy,{passive:true});
 function show(id,push){
+  if(SEC[id]){if(!stage.querySelector('[data-sec="'+id+'"]'))show('Photo-Principles',push);requestAnimationFrame(()=>requestAnimationFrame(()=>goSec(id,false)));if(push!==false)history.pushState(null,'','#'+slug(id));return;}
   if(!IDS.includes(id))id='Main';
   stage.innerHTML='';stage.appendChild(document.getElementById('b-'+id).content.cloneNode(true));
-  stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&IDS.includes(TABS[t])&&!s.children.length)s.classList.add('tab');});
-  const tb=[...stage.querySelectorAll('.tab')];if(tb.length){const bar=tb[0].parentElement;bar.classList.add('tabbar');stage.style.setProperty('--bc',BC);tb.forEach(t=>{if(TABS[norm(t.textContent)]===id)t.classList.add('cur');});const i=tb.findIndex(t=>t.classList.contains('cur'));if(i>=0&&i<tb.length-1){const nx=tb[i+1];const w=document.createElement('div');w.className='nextsec';w.innerHTML='<a href="#">Next: '+norm(nx.textContent).replace(/^\d · /,'')+' &rarr;</a>';w.querySelector('a').onclick=e=>{e.preventDefault();e.stopPropagation();show(TABS[norm(nx.textContent)]);};const root=stage.querySelector('header').parentElement;root.appendChild(w);}}
+  stage.querySelectorAll('span').forEach(s=>{const t=norm(s.textContent);if(TABS[t]&&(IDS.includes(TABS[t])||SEC[TABS[t]])&&!s.children.length)s.classList.add('tab');});
+  const tb=[...stage.querySelectorAll('.tab')];if(tb.length){const bar=tb[0].parentElement;bar.classList.add('tabbar');stage.style.setProperty('--bc',BC);spy();}
   stage.querySelectorAll('h3').forEach(h=>{const d=h.parentElement;if(NAV[norm(h.textContent)]&&d.style.minHeight)d.classList.add('tile');if(norm(h.textContent)==='Brandfolder'&&d.style.minHeight){const u=(document.querySelector('template')&&[...document.querySelectorAll('template')].map(t=>t.innerHTML.match(/https:\/\/brandfolder\.com\/[a-z0-9\/-]+/)).find(x=>x));if(u){d.classList.add('tile');d.dataset.href=u[0];}}});
-  const nv=stage.querySelector('header nav');if(nv){nv.querySelectorAll('a').forEach(a=>{if(norm(a.textContent)==='AIU EAC'){a.classList.add('eac');if(id.startsWith('EAC'))a.classList.add('on');}});if(!nv.querySelector('.dl')){const d=document.createElement('a');d.className='dl';d.href=BF;d.textContent='Downloads';const r=nv.querySelector('a');if(r)d.style.cssText=r.style.cssText;d.style.borderBottom='0';d.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>');nv.appendChild(d);}}
+  const nv=stage.querySelector('header nav');if(nv){nv.querySelectorAll('a').forEach(a=>{if(norm(a.textContent)==='AIU EAC'){a.classList.add('eac');if(id.startsWith('EAC'))a.classList.add('on');}});if(!nv.querySelector('.dl')){const d=document.createElement('a');d.className='dl';d.href=BF;d.textContent='Downloads';const r=nv.querySelector('a');if(r)d.style.cssText=r.style.cssText;d.style.borderBottom='';stage.style.setProperty('--bc',BC);d.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>');nv.appendChild(d);}}
   stage.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener';});
   document.title='CTU Design System 2.0 · '+(stage.querySelector('h1')?.textContent||id);
   if(push!==false){history.pushState(null,'','#'+slug(id));}
@@ -1765,7 +1714,7 @@ stage.addEventListener('click',e=>{
   const zi0=e.target.closest('img.zoomable');if(zi0){e.preventDefault();lbShow(zs.indexOf(zi0));return;}
   const a=e.target.closest('a');
   if(a&&a.getAttribute('href')==='#'){e.preventDefault();const t=NAV[norm(a.textContent)];if(t&&IDS.includes(t))show(t);return;}
-  const s=e.target.closest('.tab');if(s){show(TABS[norm(s.textContent)]);return;}
+  const s=e.target.closest('.tab');if(s){goSec(TABS[norm(s.textContent)]);return;}
   const c=e.target.closest('.tile');if(c&&c.dataset.href){window.open(c.dataset.href,'_blank','noopener');return;}if(c){const k=NAV[norm(c.querySelector('h3').textContent)];if(k)show(k);}
 });
 const FULL={};const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=document.getElementById('lbc');let zs=[],zi=0;
@@ -1774,7 +1723,7 @@ function lbShow(k){zi=(k+zs.length)%zs.length;{const n=zs[zi].src.split('/').pop
 function lbHide(){lb.classList.remove('on');lbi.removeAttribute('src');}
 lb.addEventListener('click',e=>{if(e.target===lbi){lbi.classList.toggle('big');lb.classList.toggle('scroll');return;}if(e.target.id==='lbp')return lbShow(zi-1);if(e.target.id==='lbn')return lbShow(zi+1);lbHide();});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbHide();if(e.key==='ArrowLeft')lbShow(zi-1);if(e.key==='ArrowRight')lbShow(zi+1);});
-function fromHash(){const h=location.hash.slice(1);const id=IDS.find(i=>slug(i)===h);show(id||'Main',false);}
+function fromHash(){const h=location.hash.slice(1);const id=IDS.concat(Object.keys(SEC)).find(i=>slug(i)===h);show(id||'Main',false);}
 addEventListener('popstate',fromHash);addEventListener('resize',fit);
 fromHash();
 }
